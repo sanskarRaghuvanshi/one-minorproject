@@ -3,7 +3,7 @@
   const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 
   // Default Render production backend URL:
-  const DEFAULT_PROD_API_URL = "https://one-minorproject.onrender.com";
+  const DEFAULT_PROD_API_URL = "https://one-minorproject-uiv1.onrender.com";
 
   // Check if a custom backend URL was set in localStorage
   const userOverrideUrl = window.localStorage.getItem("onespace_api_base_url");
