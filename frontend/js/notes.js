@@ -20,6 +20,12 @@ document.addEventListener("DOMContentLoaded", async function () {
   const emptyAddNoteBtn = document.getElementById("emptyAddNoteBtn");
   const noteModalEl = document.getElementById("noteModal");
   const noteModal = new bootstrap.Modal(noteModalEl);
+  const previewModalEl = document.getElementById("notePreviewModal");
+  const previewModal = new bootstrap.Modal(previewModalEl);
+  const previewNoteTitle = document.getElementById("previewNoteTitle");
+  const previewNoteUpdated = document.getElementById("previewNoteUpdated");
+  const previewNoteBody = document.getElementById("previewNoteBody");
+  const previewEditBtn = document.getElementById("previewEditBtn");
   const noteForm = document.getElementById("noteForm");
   const noteIdInput = document.getElementById("noteId");
   const noteTitleInput = document.getElementById("noteTitle");
@@ -58,21 +64,32 @@ document.addEventListener("DOMContentLoaded", async function () {
             <div class="d-flex justify-content-between align-items-start mb-2">
               <h5 class="card-title mb-0">${window.OneSpaceUtils.escapeHtml(n.title)}</h5>
               <div class="btn-group btn-group-sm">
-                <button type="button" class="btn btn-outline-secondary edit-btn" data-id="${n.id}" aria-label="Edit note">
+                <button type="button" class="btn btn-outline-primary preview-btn" data-id="${n.id}" aria-label="Preview note" title="Preview note">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary edit-btn" data-id="${n.id}" aria-label="Edit note" title="Edit note">
                   <i class="bi bi-pencil"></i>
                 </button>
-                <button type="button" class="btn btn-outline-danger delete-btn" data-id="${n.id}" aria-label="Delete note">
+                <button type="button" class="btn btn-outline-danger delete-btn" data-id="${n.id}" aria-label="Delete note" title="Delete note">
                   <i class="bi bi-trash"></i>
                 </button>
               </div>
             </div>
-            <p class="card-text text-muted small mb-1">${preview}</p>
-            <small class="text-muted">Updated ${window.OneSpaceUtils.formatRelativeTime(n.updated_at)}</small>
+            <p class="card-text text-muted small mb-2 flex-grow">${preview || '<span class="fst-italic opacity-50">No content</span>'}</p>
+            <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto">
+              <button type="button" class="btn btn-sm btn-outline-primary preview-btn" data-id="${n.id}">
+                <i class="bi bi-eye me-1"></i> Preview
+              </button>
+              <small class="text-muted">Updated ${window.OneSpaceUtils.formatRelativeTime(n.updated_at)}</small>
+            </div>
           </div>
         </div>
       `;
     }).join("");
 
+    notesContainer.querySelectorAll(".preview-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () { openPreviewModal(this.dataset.id); });
+    });
     notesContainer.querySelectorAll(".edit-btn").forEach(function (btn) {
       btn.addEventListener("click", function () { openEditModal(this.dataset.id); });
     });
@@ -80,6 +97,24 @@ document.addEventListener("DOMContentLoaded", async function () {
       btn.addEventListener("click", function () { deleteNote(this.dataset.id); });
     });
   }
+
+  let previewingNoteId = null;
+
+  function openPreviewModal(noteId) {
+    const note = allNotes.find(function (n) { return n.id === noteId; });
+    if (!note) return;
+    previewingNoteId = note.id;
+    previewNoteTitle.textContent = note.title || "Untitled Note";
+    previewNoteUpdated.textContent = `Updated ${window.OneSpaceUtils.formatRelativeTime(note.updated_at)}`;
+    previewNoteBody.textContent = note.body || "No content.";
+    previewModal.show();
+  }
+
+  previewEditBtn.addEventListener("click", function () {
+    const targetId = previewingNoteId;
+    previewModal.hide();
+    if (targetId) openEditModal(targetId);
+  });
 
   function openAddModal() {
     noteForm.reset();

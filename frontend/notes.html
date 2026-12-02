@@ -130,6 +130,30 @@ tailwind.config = {
   </div>
 </div>
 
+<!-- Note Preview Modal -->
+<div class="modal fade" id="notePreviewModal" tabindex="-1" aria-labelledby="previewNoteTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content bg-surface border border-outline-variant rounded-xl shadow-xl">
+      <div class="modal-header border-b border-outline-variant px-lg py-md flex items-start justify-between gap-md">
+        <div>
+          <h5 class="modal-title font-headline-md text-headline-md text-on-surface" id="previewNoteTitle">Note Title</h5>
+          <small class="text-on-surface-variant font-label-sm" id="previewNoteUpdated"></small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-lg py-lg">
+        <div id="previewNoteBody" class="font-body-lg text-body-lg text-on-surface whitespace-pre-wrap leading-relaxed"></div>
+      </div>
+      <div class="modal-footer border-t border-outline-variant px-lg py-md flex justify-end gap-md">
+        <button type="button" class="px-md py-2 rounded-lg font-headline-sm text-label-sm border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors h-[44px] flex items-center gap-2" id="previewEditBtn">
+          <i class="bi bi-pencil"></i> Edit
+        </button>
+        <button type="button" class="px-md py-2 rounded-lg font-headline-sm text-label-sm bg-primary text-on-primary hover:bg-primary-container transition-colors h-[44px]" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Toast Container -->
 <div id="toast-container" class="fixed bottom-20 md:bottom-8 right-4 z-[200] flex flex-col gap-sm"></div>
 
