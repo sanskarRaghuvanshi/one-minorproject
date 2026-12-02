@@ -53,10 +53,10 @@ tailwind.config = {
 <link href="css/dashboard.css" rel="stylesheet"/>
 <style>.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }</style>
 </head>
-<body class="bg-background text-on-background font-body-md min-h-screen flex antialiased">
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
 
 <!-- Main Content -->
-<main class="flex-1 md:ml-[280px] p-lg max-w-7xl mx-auto w-full flex flex-col gap-xl min-h-screen">
+<main class="flex-1 p-lg max-w-7xl mx-auto w-full flex flex-col gap-xl">
   <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
     <h1 class="font-display-lg text-display-lg text-on-surface dark:text-inverse-on-surface">Your Workspaces</h1>
     <button class="h-11 px-md bg-primary text-on-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary-fixed-variant transition-colors flex items-center gap-sm shrink-0" type="button" data-bs-toggle="modal" data-bs-target="#createWorkspaceModal">

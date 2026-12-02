@@ -37,6 +37,44 @@
 
     var workspaceId = getWorkspaceId();
 
+    function bindLogout() {
+      function doLogout() {
+        var logoutPromise = window.OneSpaceAuth && window.OneSpaceAuth.logout
+          ? window.OneSpaceAuth.logout()
+          : Promise.resolve();
+        Promise.resolve(logoutPromise).then(function () {
+          window.location.replace("login.html");
+        });
+      }
+
+      ["logoutBtn", "logoutBtnMobile"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", doLogout);
+      });
+    }
+
+    if (current === "workspaces") {
+      var topHeader =
+        '<!-- Injected TopAppBar for Workspaces -->\n' +
+        '<header class="sticky top-0 z-40 w-full bg-surface/90 backdrop-blur-md border-b border-outline-variant">\n' +
+        '  <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between">\n' +
+        '    <div class="flex items-center gap-md">\n' +
+        '      <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-base">O</div>\n' +
+        '      <div>\n' +
+        '        <div class="font-display-lg font-bold text-primary dark:text-inverse-primary text-lg leading-tight">OneSpace</div>\n' +
+        '        <div class="font-label-sm text-label-sm text-on-surface-variant text-[11px] leading-tight">Academic Workspace</div>\n' +
+        '      </div>\n' +
+        '    </div>\n' +
+        '    <button class="flex items-center gap-2 px-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-label-sm text-label-sm" id="logoutBtn" type="button">\n' +
+        '      <span class="material-symbols-outlined text-[18px]">logout</span> Logout\n' +
+        '    </button>\n' +
+        '  </div>\n' +
+        '</header>\n\n';
+      document.body.insertAdjacentHTML("afterbegin", topHeader);
+      bindLogout();
+      return;
+    }
+
     var activeCls = "flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container border-l-4 border-primary opacity-90 transition-all font-bold";
     var inactiveCls = "flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 border-l-4 border-transparent";
 
@@ -114,19 +152,7 @@
     document.body.insertAdjacentHTML("afterbegin", sidebar + mobileTop);
     document.body.insertAdjacentHTML("beforeend", bottomNav);
 
-    function doLogout() {
-      var logoutPromise = window.OneSpaceAuth && window.OneSpaceAuth.logout
-        ? window.OneSpaceAuth.logout()
-        : Promise.resolve();
-      Promise.resolve(logoutPromise).then(function () {
-        window.location.replace("login.html");
-      });
-    }
-
-    ["logoutBtn", "logoutBtnMobile"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener("click", doLogout);
-    });
+    bindLogout();
   }
 
   if (document.body) {
