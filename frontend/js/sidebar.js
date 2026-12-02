@@ -47,7 +47,11 @@
       return '<span class="material-symbols-outlined">' + icon + '</span>';
     };
 
-    var desktopLinks = NAV_ITEMS.map(function (item) {
+    var visibleItems = (current === "workspaces" || !workspaceId)
+      ? NAV_ITEMS.filter(function (item) { return item.page === "workspaces"; })
+      : NAV_ITEMS;
+
+    var desktopLinks = visibleItems.map(function (item) {
       var isActive = item.page === current;
       return '<a class="' + (isActive ? activeCls : inactiveCls) + '" href="' + hrefFor(item.page, workspaceId) + '" data-nav="' + item.page + '">' +
         (isActive ? filler(item.icon) : plainIcon(item.icon)) + ' ' + item.label + '</a>';
@@ -91,7 +95,7 @@
       '  </button>\n' +
       '</header>\n\n';
 
-    var bottomLinks = NAV_ITEMS.map(function (item) {
+    var bottomLinks = visibleItems.map(function (item) {
       var isActive = item.page === current;
       var cls = isActive
         ? "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 scale-90 transition-transform font-bold"
